@@ -1,0 +1,68 @@
+# ---- Build output ----
+out/
+build/
+cmake-build-*/
+x64/
+x86/
+Debug/
+Release/
+bin/
+obj/
+
+# ---- CMake generated ----
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+
+# ---- Visual Studio local state ----
+.vs/
+*.user
+*.suo
+*.vcxproj.user
+*.VC.db
+*.VC.opendb
+*.ipch
+*.aps
+
+# ---- Compiled artifacts ----
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+
+# ---- Runtime output, logs, profiler traces ----
+*.log
+*.dmp
+*.etl
+*.tracy
+trace*.json
+imgui.ini
+saves/
+
+# ---- Secrets and local config ----
+.env
+*.env
+*.pem
+*.key
+secrets.*
+
+# ---- Editors ----
+.vscode/
+.idea/
+
+# ---- OS junk ----
+Thumbs.db
+desktop.ini
+.DS_Store
