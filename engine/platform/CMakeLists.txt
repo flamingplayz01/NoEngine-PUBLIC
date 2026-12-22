@@ -1,5 +1,5 @@
 add_library(NoEnginePlatform STATIC
-    src/Platform.cpp)
+    src/Platform.cpp "include/NoEngine/platform/Window.h" "src/Window.cpp")
 add_library(NoEngine::Platform ALIAS NoEnginePlatform)
 
 target_include_directories(NoEnginePlatform PUBLIC include)
