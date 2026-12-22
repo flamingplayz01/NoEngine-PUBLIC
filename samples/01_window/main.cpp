@@ -16,6 +16,5 @@ int main() {
 
 	Application app(config);
 	Log::Info("TEST1");
-	app.Run();
-	return 0; 
+	return 	app.Run();
 }

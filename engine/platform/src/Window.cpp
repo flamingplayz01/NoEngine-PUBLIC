@@ -40,18 +40,31 @@ namespace NoEngine {
 
 		return window;
 	}
+	std::span<const Event> Window::PollEvents()
+	{
+		m_events.clear(); // clear events for current frame
+
+		SDL_Event e;
+		while (SDL_PollEvent(&e)) {
+			switch (e.type) {
+			case SDL_EVENT_QUIT:
+				m_shouldClose = true;
+				m_events.push_back(WindowCloseEvent{});
+				break;
+			case SDL_EVENT_WINDOW_RESIZED: {
+				m_Width = e.window.data1;
+				m_Height = e.window.data2;
+				m_events.push_back(WindowResizeEvent{ e.window.data1, e.window.data2 });
+				break;
+			}
+		   }
+		}
+
+		return m_events;
+	}
 	void Window::SwapBuffers()
 	{
 		SDL_GL_SwapWindow(m_Window);
-	}
-	// TODO: LATER
-	bool Window::ShouldClose() const
-	{
-		return false;
-	}
-	// TODO: LATER
-	void Window::RequestClose()
-	{
 	}
 	int Window::GetWidth() const
 	{

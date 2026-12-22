@@ -2,6 +2,8 @@
 #include <span>
 #include <string>
 #include <memory>
+#include <vector>
+#include "NoEngine/Platform/Event.h"
 
 struct SDL_Window;
 
@@ -20,10 +22,14 @@ namespace NoEngine {
     public:
         static std::unique_ptr<Window> Create(const WindowDesc& desc);
         ~Window() {};
-        //std::span<const Event> PollEvents();   // pumps the OS, updates Input
+        std::span<const Event> PollEvents();  
         void SwapBuffers();
-        bool ShouldClose() const;
-        void RequestClose();
+        bool ShouldClose() const {
+            return m_shouldClose;
+        };
+        void RequestClose() {
+            m_shouldClose = true;
+        };
         int GetWidth() const;
         int GetHeight() const;
         void SetTitle(std::string_view title);
@@ -33,5 +39,8 @@ namespace NoEngine {
 
         std::string title;
         int m_Width, m_Height;
+        bool m_shouldClose = false;
+
+        std::vector<Event> m_events; // this frame's events (what the span points at)
     };
 }

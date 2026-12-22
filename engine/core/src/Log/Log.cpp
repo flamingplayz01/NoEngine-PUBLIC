@@ -1,7 +1,7 @@
 #include "NoEngine/Core/Log/Log.h"
 
 namespace NoEngine {
-    LogLevel Log::s_Level = LogLevel::Trace;
+    LogLevel Log::s_Level = LogLevel::Info;
     std::vector<std::unique_ptr<ILogSink>> Log::s_Sinks{};
 
     void Log::SetLevel(LogLevel level)

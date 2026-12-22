@@ -26,7 +26,7 @@ namespace NoEngine {
         ApplicationConfig m_config;
         std::unique_ptr<Window> m_window;
         std::vector<std::unique_ptr<Module>> m_modules;
+        bool m_running = false; // Just a bool to see if the main loop on
         bool m_quit = false;
-        bool m_running = false;
     };
 }

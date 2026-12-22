@@ -53,6 +53,18 @@ namespace NoEngine {
             Log::Trace("FRAME START");
             // Process queued window and input events
             // Handles events such as keyboard input, mouse input and window messages
+            auto events = m_window->PollEvents();
+            for (const Event& e : events) {
+                if (const auto* size = std::get_if<WindowResizeEvent>(&e)) {
+                    m_config.winDesc.width = size->width;
+                    m_config.winDesc.height = size->height;
+                    Log::Info("Resize to: {}, {}", size->width, size->height);
+                }
+
+                for (auto& m : m_modules) {
+                    m->OnEvent(e);
+                }
+            }
 
             // Update the application clock
 
