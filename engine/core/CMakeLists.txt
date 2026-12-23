@@ -1,5 +1,5 @@
 add_library(NoEngineCore STATIC
-    src/Version.cpp "include/NoEngine/core/Log/Log.h" "include/NoEngine/core/Assert.h" "src/Assert.cpp" "include/NoEngine/core/Log/ILogSink.h" "src/Log/Log.cpp" "src/Log/Sinks/MemorySink.cpp" "include/NoEngine/core/Log/Sinks/ConsoleSink.h" "include/NoEngine/core/Log/LogType.h")
+    src/Version.cpp "include/NoEngine/core/Log/Log.h" "include/NoEngine/core/Assert.h" "src/Assert.cpp" "include/NoEngine/core/Log/ILogSink.h" "src/Log/Log.cpp" "src/Log/Sinks/MemorySink.cpp" "include/NoEngine/core/Log/Sinks/ConsoleSink.h" "include/NoEngine/core/Log/LogType.h" "include/NoEngine/core/Clock.h" )
 add_library(NoEngine::Core ALIAS NoEngineCore)
 
 target_include_directories(NoEngineCore PUBLIC include)

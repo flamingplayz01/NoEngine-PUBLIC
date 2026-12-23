@@ -1,5 +1,5 @@
 add_library(NoEnginePlatform STATIC
-    src/Platform.cpp "include/NoEngine/platform/Window.h" "src/Window.cpp" "include/NoEngine/platform/Event.h" "include/NoEngine/platform/Key.h")
+    src/Platform.cpp "include/NoEngine/platform/Window.h" "src/Window.cpp" "include/NoEngine/platform/Event.h" "include/NoEngine/platform/Key.h" "include/NoEngine/platform/Time.h" "src/Time.cpp")
 add_library(NoEngine::Platform ALIAS NoEnginePlatform)
 
 target_include_directories(NoEnginePlatform PUBLIC include)

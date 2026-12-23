@@ -5,6 +5,9 @@
 #include <NoEngine/core/Log/Sinks/MemorySink.h>
 #include <NoEngine/core/Log/Sinks/ConsoleSink.h>
 
+#include "NoEngine/platform/Time.h"
+#include "NoEngine/core/Clock.h"
+
 namespace NoEngine {
     Application::Application(const ApplicationConfig& config) : m_config(config) {
         Log::AddSink<ConsoleSink>();
@@ -47,6 +50,7 @@ namespace NoEngine {
         }
 
         // Initialise the application clock and frame timing
+        Clock::Tick(NowSeconds());
 
         // Main application loop
         while (!m_quit && !m_window->ShouldClose()) {
@@ -67,14 +71,20 @@ namespace NoEngine {
             }
 
             // Update the application clock
+            Clock::Tick(NowSeconds());
 
             // Fixed update - Execute time-dependent simulation logic at a constant timestep.
             // Used for physics and other systems that require consistent update intervals
+            while (Clock::ConsumeFixedStep()) {
+                for (auto& m : m_modules) {
+                    m->OnFixedUpdate(Clock::GetFixedStep());
+                }
+            }
 
             // Variable update - Execute application and gameplay logic once per frame
             // Uses delta time to keep behaviour consistent across different frame rates
             for (auto& m : m_modules) {
-                m->OnUpdate(1.0f);
+                m->OnUpdate(Clock::GetDeltaTime());
             }
 
             // Present the rendered frame
