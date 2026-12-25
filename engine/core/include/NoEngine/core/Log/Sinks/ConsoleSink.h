@@ -1,3 +1,4 @@
+
 #pragma once
 #include <iostream>
 #include <chrono>
@@ -18,8 +19,16 @@ namespace NoEngine {
         {
             auto time = std::chrono::system_clock::to_time_t(message.timestamp);
 
+            std::tm localTime{};
+
+#ifdef _WIN32
+            localtime_s(&localTime, &time);
+#else
+            localtime_r(&time, &localTime);
+#endif
+
             std::stringstream ss;
-            ss << std::put_time(std::localtime(&time), "%H:%M:%S");
+            ss << std::put_time(&localTime, "%H:%M:%S");
 
             std::cout << "[" << ss.str() << "] " << "[" << ToString(message.level) << "] " << message.message << '\n';
         }

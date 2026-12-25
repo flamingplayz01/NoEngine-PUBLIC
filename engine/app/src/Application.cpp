@@ -8,24 +8,29 @@
 #include "NoEngine/platform/Time.h"
 #include "NoEngine/core/Clock.h"
 
+#include "NoEngine/Core/Assert.h"
+
 namespace NoEngine {
-    Application::Application(const ApplicationConfig& config) : m_config(config) {
-        Log::AddSink<ConsoleSink>();
-        Log::AddSink<MemorySink>();
+    Application::Application(const ApplicationConfig& config) : m_config(config), m_Clock(1.0/60.0) {
+        m_ConsoleSink = std::make_shared<ConsoleSink>();
+        m_MemorySink = std::make_shared<MemorySink>();
+ 
+        Log::AddSink(m_ConsoleSink);
+        Log::AddSink(m_MemorySink);
     }
     Application::~Application() = default;
 
 
     void Application::AddModule(std::unique_ptr<Module> module)
     {
-        //NE_ASSERT(module, "AddModule: null module");
-        //NE_ASSERT(!m_running, "AddModule: cannot add modules while running");
+        NE_ASSERT(module, "AddModule: null module");
+        NE_ASSERT(!m_running, "AddModule: cannot add modules while running");
         m_modules.push_back(std::move(module));
     }
 
     Window& Application::GetWindow()
     {
-        //NE_ASSERT(m_window, "GetWindow: window only exists during Run()");
+        NE_ASSERT(m_window, "GetWindow: window only exists during Run()");
         return *m_window;
     }
 
@@ -38,7 +43,7 @@ namespace NoEngine {
         desc.height = m_config.winDesc.height;
 
         // Create the application window
-        m_window = Window::Create(desc);
+        m_window = Window::Create(m_config.winDesc);
         if (!m_window) {
             return 1;
         }
@@ -50,7 +55,7 @@ namespace NoEngine {
         }
 
         // Initialise the application clock and frame timing
-        Clock::Tick(NowSeconds());
+        m_Clock.Tick(NowSeconds());
 
         // Main application loop
         while (!m_quit && !m_window->ShouldClose()) {
@@ -71,20 +76,20 @@ namespace NoEngine {
             }
 
             // Update the application clock
-            Clock::Tick(NowSeconds());
+            m_Clock.Tick(NowSeconds());
 
             // Fixed update - Execute time-dependent simulation logic at a constant timestep.
             // Used for physics and other systems that require consistent update intervals
-            while (Clock::ConsumeFixedStep()) {
+            while (m_Clock.ConsumeFixedStep()) {
                 for (auto& m : m_modules) {
-                    m->OnFixedUpdate(Clock::GetFixedStep());
+                    m->OnFixedUpdate(m_Clock.GetFixedStep());
                 }
             }
 
             // Variable update - Execute application and gameplay logic once per frame
             // Uses delta time to keep behaviour consistent across different frame rates
             for (auto& m : m_modules) {
-                m->OnUpdate(Clock::GetDeltaTime());
+                m->OnUpdate(m_Clock.GetDeltaTime());
             }
 
             // Present the rendered frame
@@ -103,5 +108,10 @@ namespace NoEngine {
         // Release the window and its associated resources
         m_window.reset();
         return 0;
+    }
+
+    const Input& Application::GetInput() const {
+        NE_ASSERT(m_window, "GetInput: the window only exists during Run()");
+        return m_window->GetInput();
     }
 }

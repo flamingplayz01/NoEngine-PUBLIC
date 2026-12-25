@@ -4,8 +4,10 @@
 #include <memory>
 #include <vector>
 #include "NoEngine/Platform/Event.h"
+#include "NoEngine/platform/Input.h"
 
 struct SDL_Window;
+struct SDL_GLContextState;
 
 namespace NoEngine {
 
@@ -21,7 +23,7 @@ namespace NoEngine {
     class Window {
     public:
         static std::unique_ptr<Window> Create(const WindowDesc& desc);
-        ~Window() {};
+        ~Window();
         std::span<const Event> PollEvents();  
         void SwapBuffers();
         bool ShouldClose() const {
@@ -33,14 +35,16 @@ namespace NoEngine {
         int GetWidth() const;
         int GetHeight() const;
         void SetTitle(std::string_view title);
-        //const Input& GetInput() const;
+        const Input& GetInput() const { return m_Input; }
     private:
         SDL_Window* m_Window = nullptr;
+        SDL_GLContextState* m_GlContext = nullptr;
 
-        std::string title;
-        int m_Width, m_Height;
+        std::string m_Title;
+        int m_Width = 0, m_Height = 0;
         bool m_shouldClose = false;
 
+        Input m_Input;
         std::vector<Event> m_events; // this frame's events (what the span points at)
     };
 }

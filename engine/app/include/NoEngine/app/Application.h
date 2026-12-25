@@ -5,6 +5,12 @@
 
 #include "NoEngine/Platform/Window.h"
 #include "NoEngine/App/Module.h"
+#include "NoEngine/core/Clock.h"
+#include "NoEngine/Platform/Input.h"
+
+#include <NoEngine/core/Log/Sinks/MemorySink.h>
+#include <NoEngine/core/Log/Sinks/ConsoleSink.h>
+
 
 namespace NoEngine {
     struct ApplicationConfig {
@@ -20,6 +26,7 @@ namespace NoEngine {
         int  Run(); // returns an exit code
         void RequestQuit() { m_quit = true; }
 
+        const Input& GetInput() const;
 
         Window& GetWindow();
     private:
@@ -28,5 +35,12 @@ namespace NoEngine {
         std::vector<std::unique_ptr<Module>> m_modules;
         bool m_running = false; // Just a bool to see if the main loop on
         bool m_quit = false;
+
+        Clock m_Clock;
+
+        // Sinks
+        std::shared_ptr<ConsoleSink> m_ConsoleSink;
+        std::shared_ptr<MemorySink> m_MemorySink;
+
     };
 }

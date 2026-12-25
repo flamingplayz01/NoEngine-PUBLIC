@@ -4,6 +4,10 @@
 #include <format>
 #include <chrono>
 
+#include <memory>
+#include <vector>
+#include <utility>
+
 #include "LogType.h"
 #include "ILogSink.h"
 
@@ -12,9 +16,8 @@ namespace NoEngine{
     public:
         static void SetLevel(LogLevel level); // Global Acceptance Level. Anything below gets rejected
 
-        template<typename T, typename... Args>
-        static void AddSink(Args&&... args) {
-            s_Sinks.push_back(std::make_unique<T>(std::forward<Args>(args)...));
+        static void AddSink(std::shared_ptr<ILogSink> sink) {
+            s_Sinks.push_back(std::move(sink));
         };
 
         template<class... A> static void Trace(std::format_string<A...> fmt, A&&... args) {
@@ -67,7 +70,7 @@ namespace NoEngine{
         };
     private:
         static LogLevel s_Level;
-        static std::vector<std::unique_ptr<ILogSink>> s_Sinks;
+        static std::vector<std::shared_ptr<ILogSink>> s_Sinks;
 
         static void Dispatch(const LogMessage& message);
     };
