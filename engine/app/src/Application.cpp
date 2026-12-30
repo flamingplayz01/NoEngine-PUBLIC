@@ -36,12 +36,6 @@ namespace NoEngine {
 
     int Application::Run()
     {
-        // Configure window properties
-        WindowDesc desc;
-        desc.title = m_config.winDesc.title;
-        desc.width = m_config.winDesc.width;
-        desc.height = m_config.winDesc.height;
-
         // Create the application window
         m_window = Window::Create(m_config.winDesc);
         if (!m_window) {

@@ -10,7 +10,7 @@ public:
 		Log::Info("TEST");
 	}
 
-	void OnUpdate(double dt) override {
+	void OnUpdate(double /*dt*/) override {
 		const Input& in = m_app->GetInput();
 		if (in.WasKeyPressed(Key::Escape)) m_app->RequestQuit();
 	}

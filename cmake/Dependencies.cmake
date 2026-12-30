@@ -30,10 +30,3 @@ endif()
 
 # ---- opengl ----
 find_package(OpenGL REQUIRED)
-
-# ---- glad ----
-FetchContent_Declare(glad
-    GIT_REPOSITORY https://github.com/Dav1dde/glad.git
-    GIT_TAG        v2.0.8
-    GIT_SHALLOW    TRUE
-)
