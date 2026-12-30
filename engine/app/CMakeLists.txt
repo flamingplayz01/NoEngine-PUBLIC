@@ -1,0 +1,5 @@
+add_library(NoEngineApp STATIC src/Application.cpp "include/NoEngine/App/Application.h" "include/NoEngine/App/Module.h")
+add_library(NoEngine::App ALIAS NoEngineApp)
+target_include_directories(NoEngineApp PUBLIC include)
+target_link_libraries(NoEngineApp PUBLIC NoEngine::Core NoEngine::Platform)
+noengine_set_warnings(NoEngineApp)

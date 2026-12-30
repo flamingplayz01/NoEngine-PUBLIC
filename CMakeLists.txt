@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(NoEngine VERSION 0.1.0 LANGUAGES CXX)
+project(NoEngine VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,6 +17,7 @@ option(NOENGINE_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 include(CompilerWarnings)
 include(Dependencies)
 
+add_subdirectory(third_party)
 add_subdirectory(engine)
 
 if(NOENGINE_BUILD_SAMPLES)

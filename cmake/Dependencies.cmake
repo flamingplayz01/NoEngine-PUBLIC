@@ -27,3 +27,6 @@ if(NOENGINE_BUILD_TESTS)
         GIT_SHALLOW    TRUE)
     FetchContent_MakeAvailable(doctest)
 endif()
+
+# ---- opengl ----
+find_package(OpenGL REQUIRED)
