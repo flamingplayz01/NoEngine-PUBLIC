@@ -11,7 +11,7 @@
 #include "LogType.h"
 #include "ILogSink.h"
 
-namespace NoEngine{
+namespace NoEngine {
     class Log {
     public:
         static void SetLevel(LogLevel level); // Global Acceptance Level. Anything below gets rejected

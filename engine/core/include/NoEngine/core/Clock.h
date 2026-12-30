@@ -85,8 +85,8 @@ namespace NoEngine {
     private:
         // Clock Settings
         double m_TimeScale = 1.0;
-        double m_MaxFrameTime = 0.25;
         double m_FixedStep;
+        double m_MaxFrameTime = 0.25;
 
         // State
         double m_LastTime = 0.0;
