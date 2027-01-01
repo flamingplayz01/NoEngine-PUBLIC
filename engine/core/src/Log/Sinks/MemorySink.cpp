@@ -1,4 +1,5 @@
 #include "NoEngine/Core/Log/Sinks/MemorySink.h"
+#include <algorithm>
 
 namespace NoEngine {
 	void MemorySink::Write(const LogMessage& message)

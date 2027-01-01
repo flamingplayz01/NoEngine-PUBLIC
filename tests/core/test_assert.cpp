@@ -60,7 +60,7 @@ namespace {
             CHECK(f.expression == "x > 2");
         }
     }
-
+}
 #else
 
 TEST_CASE("asserts are compiled out when disabled") {
@@ -74,5 +74,3 @@ TEST_CASE("asserts are compiled out when disabled") {
 }
 
 #endif
-
-}

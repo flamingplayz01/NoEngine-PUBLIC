@@ -8,6 +8,7 @@
 #include <vector>
 #include <utility>
 #include <thread>
+#include <atomic>
 
 #include "LogType.h"
 #include "ILogSink.h"
