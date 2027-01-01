@@ -10,7 +10,7 @@ namespace NoEngine {
     struct LogMessage {
         LogLevel level;
         std::chrono::system_clock::time_point timestamp;
-        //thread info later
+        std::size_t threadId;
         std::string message;
         // sequence?
     };

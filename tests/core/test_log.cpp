@@ -43,6 +43,8 @@ TEST_CASE("messages reach the sinks with the right level") {
     Log::Error("e");
 
     const auto& messages = Capture().GetMessages();
+    CAPTURE(Capture().GetCount());
+    CAPTURE(Capture().GetHead());
     REQUIRE(messages.size() == 4);
     CHECK(messages[0].level == LogLevel::Trace);
     CHECK(messages[1].level == LogLevel::Info);

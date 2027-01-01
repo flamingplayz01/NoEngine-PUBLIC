@@ -8,8 +8,7 @@
 
 namespace NoEngine {
 
-    // Fixed number of equal size slots. Free slots form a linked list threaded through the slots themselves,
-    // so Create and Destroy are O(1). Objects never move. Destroy every object before the pool goes away.
+    // Fixed number of equal size slots. Free slots form a linked list threaded through the slots themselves, so Create and Destroy are O(1). Objects never move. Destroy every object before the pool goes away.
     template <typename T>
     class PoolAllocator {
     public:
