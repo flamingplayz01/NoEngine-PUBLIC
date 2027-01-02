@@ -211,13 +211,20 @@ TEST_CASE("a single consumer sees items in the order they were pushed") {
 TEST_CASE("Size and IsClosed can be read while other threads push") {
     WorkQueue<int> queue;
     std::atomic<bool> stop{ false };
+    std::atomic<int> pushed{ 0 };
 
     std::thread pusher([&] {
         int i = 0;
         while (!stop) {
             queue.Push(i++);
+            pushed.fetch_add(1);
         }
-        });
+    });
+
+    // Make sure the pusher is actually running before we start reading.
+    while (pushed.load() == 0) {
+        std::this_thread::yield();
+    }
 
     for (int i = 0; i < 5000; ++i) {
         (void)queue.Size();
@@ -225,5 +232,6 @@ TEST_CASE("Size and IsClosed can be read while other threads push") {
     }
     stop = true;
     pusher.join();
-    CHECK(queue.Size() > 0);
+
+    CHECK(queue.Size() == static_cast<std::size_t>(pushed.load()));
 }
