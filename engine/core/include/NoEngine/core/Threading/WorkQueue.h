@@ -30,11 +30,12 @@ namespace NoEngine {
         // Sleep and wait until a notification from Push to actually do work
         bool WaitPop(T& out) {
             std::unique_lock<std::mutex> mtx(m_Mutex);
-            m_NotEmpty.wait(mtx); // sleep till waken
+            m_NotEmpty.wait(mtx, [this] { return !m_Items.empty() || m_Closed; }); // sleep till waken
             if (m_Items.empty()) {
                 return false;
             }
-            out = m_Items.pop_front();
+            out = std::move(m_Items.front());
+            m_Items.pop_front();
             return true;
         };
 
@@ -44,7 +45,8 @@ namespace NoEngine {
             if (m_Items.empty()) {
                 return false;
             }
-            out = m_Items.pop_front();
+            out = std::move(m_Items.front());
+            m_Items.pop_front();
             return true;
         };
 
